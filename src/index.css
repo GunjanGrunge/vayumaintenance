@@ -111,6 +111,58 @@
 }
 
 @layer components {
+  .circuit-overlay {
+    background-image:
+      radial-gradient(circle at 20% 30%, hsl(43 74% 49% / 0.08), transparent 35%),
+      radial-gradient(circle at 80% 60%, hsl(43 74% 49% / 0.08), transparent 35%),
+      linear-gradient(hsl(43 74% 49% / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(43 74% 49% / 0.07) 1px, transparent 1px);
+    background-size: auto, auto, 120px 120px, 120px 120px;
+    background-position: center;
+  }
+
+  .ai-scanlines {
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 3px,
+      hsl(43 74% 49% / 0.06) 4px
+    );
+    animation: scan-drift 16s linear infinite;
+    mix-blend-mode: screen;
+  }
+
+  @keyframes scan-drift {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(25px);
+    }
+  }
+
+  .orbital-ring {
+    position: absolute;
+    border-radius: 9999px;
+    border: 1px solid hsl(43 74% 49% / 0.35);
+    box-shadow: 0 0 30px hsl(43 74% 49% / 0.18), inset 0 0 18px hsl(43 74% 49% / 0.12);
+  }
+
+  .orbital-ring--outer {
+    inset: 2%;
+    transform: rotateX(72deg) rotateY(8deg);
+  }
+
+  .orbital-ring--middle {
+    inset: 14%;
+    transform: rotateX(65deg) rotateY(-28deg);
+  }
+
+  .orbital-ring--inner {
+    inset: 26%;
+    transform: rotateX(62deg) rotateY(30deg);
+  }
+
   /* Gold gradient text */
   .text-gold-gradient {
     background: var(--gold-gradient);
@@ -197,6 +249,51 @@
     width: max-content;
     animation: marquee-seamless 30s linear infinite;
   }
+
+  .magnetic-cta {
+    transform-style: preserve-3d;
+    transition: transform 240ms ease, box-shadow 240ms ease;
+  }
+
+  .magnetic-cta:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 36px hsl(43 74% 49% / 0.45);
+  }
+
+  .tech-panel {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .tech-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, hsl(43 74% 49% / 0.13) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 750ms ease;
+    z-index: -1;
+  }
+
+  .tech-panel:hover::before {
+    transform: translateX(120%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ai-scanlines,
+    .marquee-track,
+    .float,
+    .pulse-glow,
+    .gold-shimmer::after {
+      animation: none !important;
+    }
+
+    .magnetic-cta:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
 }
 
 @layer utilities {
@@ -208,5 +305,9 @@
   /* Container with premium width */
   .container-premium {
     @apply max-w-7xl mx-auto px-6 md:px-8 lg:px-12;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
   }
 }

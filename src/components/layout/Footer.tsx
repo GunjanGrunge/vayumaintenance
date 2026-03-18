@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import vayuIcon from "@/assets/vayu-icon.png";
 
 export const Footer = () => {
@@ -22,15 +23,15 @@ export const Footer = () => {
 
           {/* Links */}
           <nav className="flex flex-wrap justify-center gap-8">
-            {["Privacy", "Terms", "Careers"].map((link) => (
-              <a
-                key={link}
-                href="#"
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
-              >
-                {link}
-              </a>
-            ))}
+            <Link to="/privacy" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+              Privacy
+            </Link>
+            <Link to="/terms" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+              Terms
+            </Link>
+            <Link to="/careers" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+              Careers
+            </Link>
           </nav>
 
           {/* Copyright */}

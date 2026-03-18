@@ -1,25 +1,25 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { FlaskConical, BrainCircuit, Rocket, Server } from "lucide-react";
+import { CircuitBoard, Network, Orbit, DatabaseZap } from "lucide-react";
 
 const capabilities = [
   {
-    icon: FlaskConical,
+    icon: CircuitBoard,
     title: "Research & Innovation",
     description: "Pioneering breakthrough technologies through dedicated R&D and strategic experimentation.",
   },
   {
-    icon: BrainCircuit,
-    title: "Intelligent Systems",
+    icon: Network,
+    title: "Adaptive AI Systems",
     description: "Building adaptive, AI-powered solutions that learn, evolve, and deliver unprecedented value.",
   },
   {
-    icon: Rocket,
+    icon: Orbit,
     title: "Advanced Solutions",
     description: "Developing next-generation technology platforms engineered for enterprise scale and reliability.",
   },
   {
-    icon: Server,
+    icon: DatabaseZap,
     title: "Scalable Platforms",
     description: "Creating robust architectures designed to grow seamlessly with your organization's ambitions.",
   },
@@ -80,7 +80,8 @@ export const CapabilitiesSection = () => {
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 + index * 0.1 }}
-              className="premium-card rounded-lg p-8 md:p-10 group"
+              whileHover={{ y: -6, rotateX: 4, rotateY: index % 2 === 0 ? -3 : 3 }}
+              className="premium-card tech-panel rounded-lg p-8 md:p-10 group [transform-style:preserve-3d]"
             >
               {/* Icon */}
               <div className="mb-6 inline-flex">

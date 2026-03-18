@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import vayuIcon from "@/assets/vayu-icon.png";
 
 const navLinks = [
@@ -38,7 +39,7 @@ export const Header = () => {
       <div className="container-premium">
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3">
             <img 
               src={vayuIcon} 
               alt="VAYU Innovations" 
@@ -47,7 +48,7 @@ export const Header = () => {
             <span className="text-foreground/80 text-sm font-medium tracking-[0.25em] hidden sm:block">
               VAYU INNOVATIONS
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
@@ -60,8 +61,8 @@ export const Header = () => {
                 {link.label}
               </a>
             ))}
-            <Button variant="goldOutline" size="sm">
-              Get in Touch
+            <Button asChild variant="goldOutline" size="sm">
+              <a href="#contact">Get in Touch</a>
             </Button>
           </div>
 
@@ -97,8 +98,10 @@ export const Header = () => {
                   {link.label}
                 </a>
               ))}
-              <Button variant="gold" className="mt-4">
-                Get in Touch
+              <Button asChild variant="gold" className="mt-4">
+                <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
+                  Get in Touch
+                </a>
               </Button>
             </div>
           </motion.div>
